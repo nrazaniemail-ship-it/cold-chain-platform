@@ -200,6 +200,7 @@ table.dt input[type=text]{font:inherit;color:var(--ink);background:var(--panel);
  header.top .prog{display:none}
 }
 @media print{.side,.sidebk,.crumb,#menuBtn{display:none!important}.shell{display:block}}
+table.dt select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 8px;min-height:34px}
 </style>
 </head>
 <body>
@@ -2295,8 +2296,8 @@ function resList(kind){
   const pages=Math.max(1,Math.ceil(rows.length/P.size));if(P.page>=pages)P.page=pages-1;
   const sl=rows.slice(P.page*P.size,P.page*P.size+P.size);
   const th=(k,n)=>`<th><button type="button" class="srt" data-rsort="${kind}:${k}">${n}${P.sort===k?(P.dir>0?' ▲':' ▼'):''}</button></th>`;
-  const head=`<tr>${th('idx','#')}${th('name','نام')}${th('Lat','عرض (°)')}${th('Lon','طول (°)')}${R.cols.map(c=>th(c.k,`${c.n} (${c.u})`)).join('')}${th('status','وضعیت در طرح')}<th>بار</th><th></th></tr>`;
-  const body=sl.map(r=>`<tr class="${P.sel===r.i?'rsel':''}"><td class="n">${r.i+1}</td><td><b>${eh(r.name)}</b></td><td class="n">${o.Lat[r.i]}</td><td class="n">${o.Lon[r.i]}</td>${R.cols.map(c=>`<td class="n">${fv(o[c.k][r.i],c.k==='COP_ref'||c.k==='UA_kW_C'?2:c.k==='a'||c.k==='b'||c.k==='s'?2:0)}</td>`).join('')}<td><span class="tg ${r.status==='باز'||r.status==='فعال'?'ok':''}">${eh(r.status)}</span></td><td>${eh(r.load)}</td><td><button type="button" class="btn ghost sm" data-rsel="${kind}:${r.i}">نمایش و ویرایش</button></td></tr>`).join('');
+  const head=`<tr><th></th>${th('idx','#')}${th('name','نام')}${th('Lat','عرض (°)')}${th('Lon','طول (°)')}${R.cols.map(c=>th(c.k,`${c.n} (${c.u})`)).join('')}${th('status','وضعیت در طرح')}<th>بار</th></tr>`;
+  const body=sl.map(r=>`<tr class="${P.sel===r.i?'rsel':''}"><td><button type="button" class="btn ghost sm" data-rsel="${kind}:${r.i}">ویرایش</button></td><td class="n">${r.i+1}</td><td><b>${eh(r.name)}</b></td><td class="n">${o.Lat[r.i]}</td><td class="n">${o.Lon[r.i]}</td>${R.cols.map(c=>`<td class="n">${fv(o[c.k][r.i],c.k==='COP_ref'||c.k==='UA_kW_C'?2:c.k==='a'||c.k==='b'||c.k==='s'?2:0)}</td>`).join('')}<td><span class="tg ${r.status==='باز'||r.status==='فعال'?'ok':''}">${eh(r.status)}</span></td><td>${eh(r.load)}</td></tr>`).join('');
   return`<div class="tw"><table class="dt" data-rname="${R.title}">${head}${body||`<tr><td colspan="${R.cols.length+7}">موردی با این فیلتر پیدا نشد.</td></tr>`}</table></div>
 <div class="pgn"><span class="note">${rows.length} مورد · صفحه ${P.page+1} از ${pages}</span><span><button type="button" class="btn ghost sm" data-rpage="${kind}:-1"${P.page<=0?' disabled':''}>قبلی</button> <button type="button" class="btn ghost sm" data-rpage="${kind}:1"${P.page>=pages-1?' disabled':''}>بعدی</button></span></div>`}
 function resDetail(kind){
